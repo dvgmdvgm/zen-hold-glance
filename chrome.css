@@ -45,3 +45,15 @@
 @keyframes zhg-fill {
   to { stroke-dashoffset: 0; }
 }
+
+/* Transparent Zen is on (set by the script): keep the Glance panel and its page solid. */
+:root[zhg-opaque-glance] #tabbrowser-tabpanels > .browserSidebarContainer.zen-glance-overlay {
+  /* its tab-switch animation hides every panel that isn't the selected tab */
+  opacity: 1 !important;
+  scale: 1 !important;
+
+  & .browserStack > browser[type="content"]:not([transparent="true"]) {
+    /* its light tint clears the page backdrop; this is Zen's own value */
+    background-color: light-dark(rgb(255, 255, 255), rgb(32, 32, 32)) !important;
+  }
+}

@@ -21,6 +21,10 @@ Zen settings → Sine Mods → Hold to Glance.
 
 In Zen's settings open **Sine Mods**, paste `https://github.com/dvgmdvgm/zen-hold-glance` into the install-from-link field and install. Restart Zen once.
 
+## Transparent Zen
+
+With [Transparent Zen](https://www.sameerasw.com/zen) installed and on, its tab-switch animation and light tint leave the Glance window see-through. While it is on, this mod keeps every Glance window (held or modifier-clicked) and its page solid; the rest of Transparent Zen is untouched.
+
 ## Limits
 
 Works on links, including linked images. Plain images and other elements without a link are left alone. Holding a link inside an open Glance does nothing.

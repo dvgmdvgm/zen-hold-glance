@@ -2,7 +2,7 @@
   "id": "zen-hold-glance",
   "name": "Hold to Glance",
   "description": "Hold the left mouse button on a link: a ring fills counter-clockwise around the cursor, and when it closes at the top the link opens in Zen's Glance preview. Release early or move the mouse to cancel. Ring color follows your theme.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "dvgmdvgm",
   "homepage": "https://github.com/dvgmdvgm/zen-hold-glance",
   "readme": "https://raw.githubusercontent.com/dvgmdvgm/zen-hold-glance/main/README.md",
