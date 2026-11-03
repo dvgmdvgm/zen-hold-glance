@@ -1,0 +1,43 @@
+[
+  {
+    "type": "dropdown",
+    "property": "zen-hold-glance.delay",
+    "value": "number",
+    "label": "Hold this long before the ring appears (a normal click never shows it)",
+    "defaultValue": 150,
+    "options": [
+      { "label": "None", "value": 0 },
+      { "label": "100 ms", "value": 100 },
+      { "label": "150 ms", "value": 150 },
+      { "label": "250 ms", "value": 250 },
+      { "label": "400 ms", "value": 400 }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-hold-glance.duration",
+    "value": "number",
+    "label": "Time for the ring to close",
+    "defaultValue": 450,
+    "options": [
+      { "label": "250 ms", "value": 250 },
+      { "label": "350 ms", "value": 350 },
+      { "label": "450 ms", "value": 450 },
+      { "label": "600 ms", "value": 600 },
+      { "label": "800 ms", "value": 800 },
+      { "label": "1 s", "value": 1000 }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-hold-glance.size",
+    "value": "number",
+    "label": "Ring size",
+    "defaultValue": 36,
+    "options": [
+      { "label": "Small", "value": 28 },
+      { "label": "Medium", "value": 36 },
+      { "label": "Large", "value": 48 }
+    ]
+  }
+]
