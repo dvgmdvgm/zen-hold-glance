@@ -21,8 +21,9 @@
   prefs.addObserver(P, share);
   window.addEventListener('unload', () => prefs.removeObserver(P, share), { once: true });
 
+  // Firefox looks up the exports HoldGlanceParent / HoldGlanceChild by this actor name.
   try {
-    ChromeUtils.registerWindowActor('ZenHoldGlance', {
+    ChromeUtils.registerWindowActor('HoldGlance', {
       parent: { esModuleURI: 'chrome://sine/content/zen-hold-glance/actors/HoldGlanceParent.sys.mjs' },
       child: {
         esModuleURI: 'chrome://sine/content/zen-hold-glance/actors/HoldGlanceChild.sys.mjs',

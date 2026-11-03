@@ -84,3 +84,14 @@ test('a glance that never got its click does not eat the next one', () => {
   a.handleEvent(click);
   assert.ok(!click.prevented);
 });
+
+test('the registered actor name matches the classes its modules export', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../JS/hold-glance.uc.js', import.meta.url), 'utf8');
+  const name = src.match(/registerWindowActor\('(\w+)'/)[1];
+  globalThis.JSWindowActorParent = class {};
+  const parent = await import('../actors/HoldGlanceParent.sys.mjs');
+  assert.strictEqual(typeof parent[`${name}Parent`], 'function');
+  assert.strictEqual(typeof HoldGlanceChild, 'function');
+  assert.strictEqual(name + 'Child', HoldGlanceChild.name);
+});
