@@ -27,11 +27,9 @@
       parent: { esModuleURI: 'chrome://sine/content/zen-hold-glance/actors/HoldGlanceParent.sys.mjs' },
       child: {
         esModuleURI: 'chrome://sine/content/zen-hold-glance/actors/HoldGlanceChild.sys.mjs',
+        // Moves, release and drag are listened to by the actor itself, only while a hold runs.
         events: {
           mousedown: { capture: true },
-          mousemove: { capture: true },
-          mouseup: { capture: true },
-          dragstart: { capture: true },
           click: { capture: true },
         },
       },
@@ -61,18 +59,8 @@
   ring.append(svg);
   document.body.append(ring);
 
-  // Transparent Zen (theme-store id) hides tab panels and page backgrounds, which leaves Glance see-through;
-  // chrome.css undoes that for the Glance panel while it is installed and on in Sine.
-  const TRANSPARENT_ZEN = '642854b5-88b4-4c40-b256-e035532109df';
-  const checkTransparentZen = () =>
-    IOUtils.readJSON(PathUtils.join(Services.dirsvc.get('UChrm', Ci.nsIFile).path, 'sine-mods', 'mods.json'))
-      .then((mods) => document.documentElement.toggleAttribute('zhg-opaque-glance', !!mods[TRANSPARENT_ZEN]?.enabled))
-      .catch(() => {});
-  checkTransparentZen();
-
   window.zenHoldGlance = {
     start({ x, y, delay, duration }) {
-      checkTransparentZen(); // picks up Transparent Zen being switched on or off in Sine
       ring.hidden = true; // display:none restarts the CSS animation
       ring.style.left = `${x / devicePixelRatio - mozInnerScreenX}px`;
       ring.style.top = `${y / devicePixelRatio - mozInnerScreenY}px`;

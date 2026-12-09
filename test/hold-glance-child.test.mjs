@@ -19,8 +19,11 @@ function make() {
   const actor = new HoldGlanceChild();
   actor.sent = [];
   actor.sendAsyncMessage = (name, data) => actor.sent.push([name, data]);
+  actor.listening = new Set();
   Object.defineProperty(actor, 'contentWindow', { value: {
     devicePixelRatio: 2,
+    addEventListener: (type, l, capture) => { assert.strictEqual(l, actor); assert.ok(capture.capture && capture.mozSystemGroup); actor.listening.add(type); },
+    removeEventListener: (type, l, capture) => { assert.ok(capture.capture && capture.mozSystemGroup); actor.listening.delete(type); },
     setTimeout: (f, ms) => timers.push({ f, ms }) - 1,
     clearTimeout: (i) => { if (timers[i]) timers[i].f = null; },
   } });
@@ -94,4 +97,23 @@ test('the registered actor name matches the classes its modules export', async (
   assert.strictEqual(typeof parent[`${name}Parent`], 'function');
   assert.strictEqual(typeof HoldGlanceChild, 'function');
   assert.strictEqual(name + 'Child', HoldGlanceChild.name);
+});
+
+test('mouse moves are only listened to while a hold is running', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../JS/hold-glance.uc.js', import.meta.url), 'utf8');
+  const events = [...src.matchAll(/(\w+): \{ capture: true \}/g)].map((m) => m[1]);
+  assert.deepStrictEqual(events.sort(), ['click', 'mousedown']);
+
+  const MOVES = ['dragstart', 'mousemove', 'mouseup'];
+  const a = make();
+  a.handleEvent(ev('mousedown', { link: null }));
+  assert.strictEqual(a.listening.size, 0);
+  a.handleEvent(ev('mousedown'));
+  assert.deepStrictEqual([...a.listening].sort(), MOVES);
+  a.handleEvent(ev('mouseup'));
+  assert.strictEqual(a.listening.size, 0);
+  a.handleEvent(ev('mousedown'));
+  fire();
+  assert.strictEqual(a.listening.size, 0);
 });

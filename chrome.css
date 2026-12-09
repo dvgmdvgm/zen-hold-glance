@@ -46,8 +46,11 @@
   to { stroke-dashoffset: 0; }
 }
 
-/* Transparent Zen is on (set by the script): keep the Glance panel and its page solid. */
-:root[zhg-opaque-glance] #tabbrowser-tabpanels > .browserSidebarContainer.zen-glance-overlay {
+/* Transparent Zen is on: keep the Glance panel and its page solid. Sine adds #theme-<mod name> to every
+   window for each enabled mod with dropdown settings and rebuilds it when mods are switched.
+   shortcut: keyed on Transparent Zen's display name; if it is ever renamed, update the id here.
+   :where() keeps the id out of the specificity, so Glance Glass's rule still outranks this one. */
+:root:where(:has(#theme-Transparent-Zen)) #tabbrowser-tabpanels > .browserSidebarContainer.zen-glance-overlay {
   /* its tab-switch animation hides every panel that isn't the selected tab */
   opacity: 1 !important;
   scale: 1 !important;

@@ -6,6 +6,10 @@ ChromeUtils.defineESModuleGetters(lazy, {
 
 // Same jitter allowance Zen's own glance click uses.
 const MOVE_PX = 4;
+// Listened to only while a hold runs, so ordinary mouse moves never reach this actor.
+const HOLD_EVENTS = ['mousemove', 'mouseup', 'dragstart'];
+// System group: the page's own listeners cannot hide these events from the hold.
+const LISTEN = { capture: true, mozSystemGroup: true };
 
 export class HoldGlanceChild extends JSWindowActorChild {
   #timer = null;
@@ -45,18 +49,25 @@ export class HoldGlanceChild extends JSWindowActorChild {
     const win = this.contentWindow;
     const dpr = win.devicePixelRatio;
     this.#start = { x: e.screenX, y: e.screenY };
+    for (const type of HOLD_EVENTS) win.addEventListener(type, this, LISTEN);
     // Device pixels: the window converts them with its own scale, whatever the page zoom.
     this.sendAsyncMessage('HoldGlance:start', { x: e.screenX * dpr, y: e.screenY * dpr, delay, duration });
     this.#timer = win.setTimeout(() => {
       this.#timer = null;
-      this.#start = null;
+      this.#stopListening();
       this.#fired = true;
       this.sendAsyncMessage('HoldGlance:open', { url: href });
     }, delay + duration);
   }
 
-  #cancel() {
+  #stopListening() {
+    if (!this.#start) return;
     this.#start = null;
+    for (const type of HOLD_EVENTS) this.contentWindow?.removeEventListener(type, this, LISTEN);
+  }
+
+  #cancel() {
+    this.#stopListening();
     if (this.#timer === null) return;
     this.contentWindow?.clearTimeout(this.#timer);
     this.#timer = null;
